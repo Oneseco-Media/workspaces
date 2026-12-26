@@ -36,6 +36,16 @@ The approved design uses a pixel-art Houston sunset, a rooftop character in a pu
 
 The commit belongs to the Sites source repository. The public workspace holds the project record. In the private source export, `dist/index.html` contains HTML, CSS, JavaScript and inline SVGs. `dist/houston.png` supplies the artwork. `.openai/hosting.json` specifies the static root. No build step or package installation is required.
 
+## Design consolidation · December 26, 2026
+
+The approved Houston homepage v1.0 is the single active flagship design. Earlier landing-page concepts and site-builder experiments are historical references, not parallel production designs. Retain their originals rather than deleting or redeploying them. Reuse useful ideas only in a separate development copy and only after review against the locked baseline.
+
+- **Phase 1 — Frontend foundation: complete.** Homepage designed, approved, deployed with restricted access, backed up, and connected to the canonical domain.
+- **Phase 2 — Functionality and destinations: next.** Inventory all homepage links, resolve unavailable destinations, and develop the linked project and storefront experiences independently without redesigning the homepage.
+- **Phase 3 — Public launch: gated.** Every exposed link must reach its intended destination, desktop and mobile navigation must pass click-through testing, and the owner must explicitly approve publication and audience access.
+
+Keep project documentation here; keep private source, assets, credentials and internal task records outside this public repository. Documentation changes do not authorize changes to the website, DNS, hosting or access policy.
+
 ## Routing and verification
 
 Cloudflare manages DNS and the root redirect. The `www` CNAME points to `custom-domains.chatgpt.site` with DNS only. The root web record (`@`) uses the Cloudflare proxy. Preserve the verification records and consult the Sites dashboard for their current values.
