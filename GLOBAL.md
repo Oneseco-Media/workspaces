@@ -46,6 +46,30 @@ The approved Houston homepage v1.0 is the single active flagship design. Earlier
 
 Keep project documentation here; keep private source, assets, credentials and internal task records outside this public repository. Documentation changes do not authorize changes to the website, DNS, hosting or access policy.
 
+## Lessons learned · December 26, 2026
+
+### A network, not a monolith
+
+Use the flagship website as the front door to independently maintained experiences. Each node has a purpose and can evolve without requiring a redesign of the other nodes.
+
+| Node | Responsibility |
+| --- | --- |
+| [www.oneseco.com](https://www.oneseco.com/) | Flagship brand and navigation |
+| [craft.oneseco.com](https://craft.oneseco.com/) | Mobile-friendly content and publishing node |
+| [Oneseco-Media/workspaces](https://github.com/Oneseco-Media/workspaces) | Engineering project records and decisions |
+| Cloudflare | Domain routing and connectivity |
+
+The Craft root was verified to redirect to the Oneseco Media home page and return HTTP 200. A proposed Mobile Hub footer link was prepared against a separate copy of v1.0; it is not deployed.
+
+### Build, verify, lock, extend
+
+1. **Build:** Deliver a small, useful milestone.
+2. **Verify:** Test real destinations and behavior, not just configuration or successful API responses. Read back changed records and ensure unrelated fields remain intact.
+3. **Lock:** Record the approved version, preserve a recovery copy, document the source of truth, and obtain approval before changing production.
+4. **Extend:** Develop the next function separately, validate it against the locked baseline, and release it only after review.
+
+A live domain is not a public-launch approval. Consolidate previous experiments rather than maintaining competing designs. Separate completed milestones from unfinished release requirements. Treat automated changes as unverified until their expected result has been checked.
+
 ## Routing and verification
 
 Cloudflare manages DNS and the root redirect. The `www` CNAME points to `custom-domains.chatgpt.site` with DNS only. The root web record (`@`) uses the Cloudflare proxy. Preserve the verification records and consult the Sites dashboard for their current values.
